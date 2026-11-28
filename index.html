@@ -13,10 +13,11 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #070d19; color: #f1f5f9; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-    
+    html, body { background-color: #070d19; color: #f1f5f9; height: 100%; width: 100%; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+
     /* الشريط العلوي */
-    header { height: 56px; background: #0d1627; border-bottom: 1px solid #1e293b; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; shrink: 0; z-index: 20; }
+    header { height: 56px; background: #0d1627; border-bottom: 1px solid #1e293b; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; z-index: 20; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; }
     .brand-name { font-weight: 700; font-size: 16px; color: #fff; }
@@ -51,7 +52,7 @@
     /* الرسائل */
     .msg-row { display: flex; gap: 10px; max-width: 780px; width: 100%; margin: 0 auto; }
     .msg-row.user { flex-direction: row-reverse; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; shrink: 0; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
     .msg-row.ai .avatar { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
     .bubble { background: #131f36; border: 1px solid #1e3a5f; padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65; max-width: 85%; word-wrap: break-word; white-space: pre-wrap; }
     .msg-row.user .bubble { background: #0c4a6e; border-color: #0284c7; color: #fff; }
@@ -59,17 +60,17 @@
     pre { background: #040811; border: 1px solid #1e293b; padding: 10px; border-radius: 10px; overflow-x: auto; direction: ltr; text-align: left; font-family: monospace; font-size: 12px; color: #38bdf8; margin: 8px 0; }
 
     /* معاينة الصورة المرفقة */
-    .preview-bar { background: #0f172a; border-top: 1px solid #1e293b; padding: 8px 14px; display: none; align-items: center; justify-content: space-between; }
+    .preview-bar { background: #0f172a; border-top: 1px solid #1e293b; padding: 8px 14px; display: none; align-items: center; justify-content: space-between; flex-shrink: 0; }
     .preview-bar.show { display: flex; }
     .preview-info { display: flex; align-items: center; gap: 10px; font-size: 12px; }
     .preview-info img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
 
     /* شريط الإدخال السفلي */
-    footer { background: #0d1627; border-top: 1px solid #1e293b; padding: 10px 12px; shrink: 0; }
+    footer { background: #0d1627; border-top: 1px solid #1e293b; padding: 10px 12px; flex-shrink: 0; }
     .input-box { max-width: 780px; margin: 0 auto; background: #070d19; border: 1px solid #334155; border-radius: 16px; padding: 6px 8px; display: flex; align-items: flex-end; gap: 6px; }
     .input-box:focus-within { border-color: #0ea5e9; }
     textarea { flex: 1; background: transparent; border: none; color: #fff; font-size: 14px; resize: none; max-height: 120px; padding: 8px 4px; outline: none; line-height: 1.4; }
-    .action-btn { width: 38px; height: 38px; border-radius: 12px; border: none; background: #1e293b; color: #cbd5e1; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; shrink: 0; }
+    .action-btn { width: 38px; height: 38px; border-radius: 12px; border: none; background: #1e293b; color: #cbd5e1; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .send-btn { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; font-weight: bold; }
 
     /* نافذة الإعدادات */
@@ -85,7 +86,6 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header>
     <div class="brand">
       <button class="btn-icon" id="menu-btn">☰</button>
@@ -101,7 +101,6 @@
     </div>
   </header>
 
-  <!-- القائمة الجانبية -->
   <div class="backdrop" id="backdrop"></div>
   <aside id="sidebar">
     <div>
@@ -129,7 +128,6 @@
     </div>
   </aside>
 
-  <!-- منطقة المحادثة -->
   <main id="chat-box">
     <div class="welcome" id="welcome-screen">
       <div class="big-logo">W</div>
