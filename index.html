@@ -3,149 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="walow.w.ai">
-<meta name="theme-color" content="#070d19">
 <title>walow.w.ai</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-html,body{background:#070d19;color:#f1f5f9;height:100%;overflow:hidden;display:flex;flex-direction:column}
-header{height:54px;background:#0d1627;border-bottom:1px solid #1e293b;padding:0 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700}
-.logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff}
-.btn{background:#131f36;border:1px solid #1e3a5f;color:#e2e8f0;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px}
-.dot{width:8px;height:8px;border-radius:50%;background:#ef4444}
-.dot.on{background:#10b981}
-.bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:30;display:none}
-.bg.show{display:block}
-aside{position:fixed;top:0;right:-260px;width:250px;height:100%;background:#0d1627;border-left:1px solid #1e293b;z-index:40;transition:.25s;padding:14px;display:flex;flex-direction:column;gap:8px}
-aside.show{right:0}
-.tbtn{width:100%;text-align:right;background:transparent;border:none;color:#cbd5e1;padding:10px;border-radius:10px;font-size:14px;cursor:pointer}
-.tbtn.act{background:#0284c7;color:#fff;font-weight:700}
-main{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
-.wel{margin:auto;text-align:center;max-width:420px}
-.wel .big{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin:0 auto 10px}
-.row{display:flex;gap:8px;max-width:750px;width:100%;margin:0 auto}
-.row.u{flex-direction:row-reverse}
-.bub{background:#131f36;border:1px solid #1e3a5f;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.6;max-width:85%;white-space:pre-wrap;word-wrap:break-word}
-.row.u .bub{background:#0c4a6e;border-color:#0284c7}
-.bub img{max-width:100%;border-radius:8px;margin-bottom:6px;display:block}
-pre{background:#040811;padding:8px;border-radius:8px;overflow-x:auto;direction:ltr;text-align:left;color:#38bdf8;font-size:12px;margin:6px 0}
-footer{background:#0d1627;border-top:1px solid #1e293b;padding:8px 10px;flex-shrink:0}
-.box{max-width:750px;margin:0 auto;background:#070d19;border:1px solid #334155;border-radius:14px;padding:5px 8px;display:flex;align-items:flex-end;gap:6px}
-textarea{flex:1;background:transparent;border:none;color:#fff;font-size:14px;resize:none;max-height:100px;padding:7px 4px;outline:none}
-.abtn{width:36px;height:36px;border-radius:10px;border:none;background:#1e293b;color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.sbtn{background:#0284c7}
-.mod{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.mod.show{display:flex}
-.mcard{background:#0d1627;border:1px solid #0ea5e9;border-radius:16px;width:100%;max-width:380px;padding:16px}
-.mcard input{width:100%;padding:10px;border-radius:10px;background:#050914;border:1px solid #334155;color:#fff;margin:10px 0;outline:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#070d19;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{height:54px;background:#0d1627;border-bottom:1px solid #1e293b;padding:0 12px;display:flex;align-items:center;justify-content:space-between}
+.btn{background:#131f36;border:1px solid #0ea5e9;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.u{background:#0284c7;align-self:flex-start}
+.a{background:#131f36;border:1px solid #1e3a5f;align-self:flex-end}
+footer{background:#0d1627;padding:8px;display:flex;gap:6px;border-top:1px solid #1e293b}
+textarea{flex:1;background:#070d19;border:1px solid #334155;color:#fff;border-radius:10px;padding:8px;font-size:14px;resize:none;outline:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px}
+.box{background:#0d1627;border:1px solid #0ea5e9;border-radius:14px;padding:16px;width:100%;max-width:360px}
+.box input{width:100%;padding:10px;margin:10px 0;background:#050914;border:1px solid #334155;color:#fff;border-radius:8px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><button class="btn" id="mBtn">☰</button><div class="logo">W</div><span>walow.w.ai</span></div>
+  <strong style="color:#38bdf8">W walow.w.ai</strong>
   <div style="display:flex;gap:6px">
-    <button class="btn" id="kBtn"><span class="dot" id="dot"></span>🔑 API</button>
-    <button class="btn" id="nBtn">✎</button>
+    <button class="btn" id="openBtn">🔑 المفتاح</button>
+    <button class="btn" id="clrBtn">مسح</button>
   </div>
 </header>
-
-<div class="bg" id="bg"></div>
-<aside id="side">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #1e293b">
-    <strong>الأدوات</strong><button class="btn" id="cSide">✕</button>
-  </div>
-  <button class="tbtn act" data-m="chat">💬 محادثة AI Chat</button>
-  <button class="tbtn" data-m="image">🎨 توليد الصور</button>
-  <button class="tbtn" data-m="vision">👁️ تحليل الصور</button>
-  <button class="tbtn" data-m="code">💻 المبرمج الذكي</button>
-  <button class="btn" id="kBtn2" style="margin-top:auto;justify-content:center">⚙️ إعداد مفتاح Gemini</button>
-</aside>
-
-<main id="box">
-  <div class="wel" id="wel">
-    <div class="big">W</div>
-    <h2 style="margin-bottom:6px">walow.w.ai</h2>
-    <p id="mTxt" style="font-size:13px;color:#94a3b8">الوضع الحالي: محادثة ذكية — اكتب طلبك بالأسفل</p>
-  </div>
+<main id="c">
+  <div class="msg a">مرحباً بك في walow.w.ai! اضغط على زر (🔑 المفتاح) في الأعلى للصق مفتاح Gemini API ثم اكتب سؤالك هنا.</div>
 </main>
-
-<div id="pBar" style="display:none;background:#0f172a;padding:6px 14px;align-items:center;justify-content:space-between;font-size:12px">
-  <span>📎 تم إرفاق صورة جاهزة للتحليل</span>
-  <button class="btn" id="rmImg" style="color:#fca5a5">✕</button>
-</div>
-
 <footer>
-  <div class="box">
-    <input type="file" id="fIn" accept="image/*" hidden>
-    <button class="abtn" id="aBtn">📎</button>
-    <textarea id="pIn" rows="1" placeholder="اسأل walow أي شيء..."></textarea>
-    <button class="abtn sbtn" id="sBtn">⬆</button>
-  </div>
+  <textarea id="t" rows="1" placeholder="اكتب رسالتك هنا..."></textarea>
+  <button class="btn" style="background:#0284c7" id="sendBtn">إرسال</button>
 </footer>
-
-<div class="mod" id="mod">
-  <div class="mcard">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong>🔑 مفتاح Gemini API</strong><button class="btn" id="cMod">✕</button>
-    </div>
-    <p style="font-size:12px;color:#94a3b8;margin-top:8px">الصق مفتاح Gemini API وسيُحفظ في هاتفك فقط:</p>
-    <input type="password" id="kIn" dir="ltr" placeholder="AIzaSy...">
+<div class="modal" id="m">
+  <div class="box">
+    <strong>🔑 الصق مفتاح Gemini API</strong>
+    <input type="password" id="k" dir="ltr" placeholder="AIzaSy...">
     <div style="display:flex;gap:8px">
-      <button class="btn" id="clrK" style="color:#fca5a5">مسح</button>
-      <button class="btn" id="savK" style="flex:1;background:#0284c7;color:#fff;justify-content:center;font-weight:700">حفظ وتفعيل</button>
+      <button class="btn" id="closeBtn">إغلاق</button>
+      <button class="btn" style="flex:1;background:#0284c7" id="saveBtn">حفظ المفتاح</button>
     </div>
   </div>
 </div>
-
 <script>
-const K='walow_key';let mode='chat',hist=new Array(),b64=null,mime=null;
-const $=id=>document.getElementById(id);
-function updDot(){const k=localStorage.getItem(K);$('dot').className=k&&k.length>10?'dot on':'dot';}
-updDot();
-function tog(o){$('side').classList.toggle('show',o);$('bg').classList.toggle('show',o);}
-$('mBtn').onclick=()=>tog(true);$('cSide').onclick=()=>tog(false);$('bg').onclick=()=>tog(false);
-function openM(){tog(false);$('kIn').value=localStorage.getItem(K)||'';$('mod').classList.add('show');}
-$('kBtn').onclick=openM;$('kBtn2').onclick=openM;$('cMod').onclick=()=>$('mod').classList.remove('show');
-$('savK').onclick=()=>{const v=$('kIn').value.trim();if(!v)return alert('الصق المفتاح أولاً');localStorage.setItem(K,v);updDot();$('mod').classList.remove('show');addM('a','✅ تم حفظ وتفعيل مفتاح Gemini API بنجاح!');};
-$('clrK').onclick=()=>{localStorage.removeItem(K);$('kIn').value='';updDot();alert('تم المسح');};
-document.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{
-  mode=b.dataset.m;
-  document.querySelectorAll('.tbtn').forEach(x=>x.classList.toggle('act',x===b));
-  const names={chat:'محادثة ذكية',image:'توليد الصور',vision:'تحليل الصور',code:'المبرمج الذكي'};
-  $('mTxt').textContent='الوضع الحالي: '+names.chat;
-  if(mode==='image')$('mTxt').textContent='الوضع الحالي: توليد الصور — اكتب وصف الصورة';
-  if(mode==='vision')$('mTxt').textContent='الوضع الحالي: تحليل الصور — أرفق صورة واسأل عنها';
-  if(mode==='code')$('mTxt').textContent='الوضع الحالي: المبرمج الذكي — اكتب طلبك البرمجي';
-  tog(false);
+var m=document.getElementById("m");
+var k=document.getElementById("k");
+var c=document.getElementById("c");
+var t=document.getElementById("t");
+k.value=localStorage.getItem("wk")||"";
+
+document.getElementById("openBtn").addEventListener("click",function(){m.style.display="flex";});
+document.getElementById("closeBtn").addEventListener("click",function(){m.style.display="none";});
+document.getElementById("clrBtn").addEventListener("click",function(){c.innerHTML="";});
+document.getElementById("saveBtn").addEventListener("click",function(){
+  var v=k.value.trim();
+  if(!v){alert("الصق المفتاح اولا");return;}
+  localStorage.setItem("wk",v);
+  m.style.display="none";
+  alert("تم حفظ المفتاح بنجاح");
 });
-$('nBtn').onclick=()=>{hist=new Array();clrI();$('box').innerHTML='';$('box').appendChild($('wel'));$('wel').style.display='block';};
-$('aBtn').onclick=()=>$('fIn').click();
-$('fIn').onchange=e=>{const f=e.target.files.item(0);if(!f)return;const r=new FileReader();r.onload=()=>{mime=f.type;b64=r.result.split(',').at(1);$('pBar').style.display='flex';};r.readAsDataURL(f);};
-function clrI(){b64=null;mime=null;$('fIn').value='';$('pBar').style.display='none';}
-$('rmImg').onclick=clrI;
-function fmt(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/```([\s\S]*?)```/g,'<pre>$1</pre>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');}
-function addM(r,t,img){
-  $('wel').style.display='none';
-  const row=document.createElement('div');row.className='row '+r;
-  const bub=document.createElement('div');bub.className='bub';
-  if(img){const im=document.createElement('img');im.src=img;bub.appendChild(im);}
-  const d=document.createElement('div');d.innerHTML=r==='a'?fmt(t):t;bub.appendChild(d);
-  row.appendChild(bub);$('box').appendChild(row);$('box').scrollTop=$('box').scrollHeight;return d;
+
+function add(cls,txt){
+  var d=document.createElement("div");
+  d.className="msg "+cls;
+  d.textContent=txt;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+  return d;
 }
-async function ask(txt,ib,im){
-  const key=localStorage.getItem(K);if(!key){openM();throw new Error('أدخل مفتاح API أولاً');}
-  const mods=new Array('gemini-2.5-flash','gemini-2.0-flash');
-  const parts=new Array();if(ib&&im)parts.push({inlineData:{mimeType:im,data:ib}});parts.push({text:txt||'اشرح الصورة'});
-  const contents=hist.slice(-6).concat(new Array({role:'user',parts:parts}));
-  let err=null;
-  for(const m of mods){
+
+document.getElementById("sendBtn").addEventListener("click",async function(){
+  var key=localStorage.getItem("wk");
+  if(!key){m.style.display="flex";return;}
+  var txt=t.value.trim();
+  if(!txt)return;
+  add("u",txt);
+  t.value="";
+  var out=add("a","جاري الرد...");
+  var mods=new Array("gemini-2.5-flash","gemini-2.0-flash");
+  for(var i=0;i<mods.length;i++){
     try{
-      const res=await fetch('https://googleapis.com,{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({systemInstruction:{parts:new Array({text:'أنت المساعد الذكي لمنصة walow.w.ai. أجب بالعربية بوضوح.'})},contents:contents})
+      var url="https://googleapis.com"+mods.at(i)+":generateContent?key="+encodeURIComponent(key);
+      var r=await fetch(url,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:new Array({parts:new Array({text:txt})})})
       });
-      const data=await res.json();if(!res.ok)throw new Error((data.error&&data.error.message)||'خطأ');
-      const rep=data.candidates&&data.candidates.at(0)&&data.candidates.at(0).content&&data.candidates.at(0).content.parts&&data.candidates.at(0).content.parts.at(0)&&data.candidates.at(0).content.parts.at(0).text;
-      if(!rep)throw new Error('لا يوجد رد');
+      var d=await r.json();
+      if(!r.ok)throw new Error((d.error&&d.error.message)||"خطأ في المفتاح أو الاتصال");
+      out.textContent=d.candidates.at(0).content.parts.at(0).text;
+      return;
+    }catch(e){
+      out.textContent="خطأ: "+e.message;
+    }
+  }
+});
+</script>
+</body>
+</html>
